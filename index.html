@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Belajar Database - Sutan Akbar Wenas</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f1f5f9;color:#222}
+header{background:#1d4ed8;color:#fff;padding:26px 16px;text-align:center}
+header h1{font-size:26px}
+header p{font-size:14px;line-height:1.5;margin-top:6px}
+.menu{display:flex;gap:6px;flex-wrap:wrap;background:#fff;padding:10px;justify-content:center;position:sticky;top:0;box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.menu button{border:0;background:#e0e7ff;padding:8px 13px;border-radius:20px;font-weight:bold;font-size:13px}
+.menu button.on{background:#1d4ed8;color:#fff}
+.isi{max-width:820px;margin:16px auto;padding:0 13px}
+.kartu{background:#fff;border-radius:12px;padding:18px;margin-bottom:13px}
+.kartu h2{color:#1d4ed8;font-size:19px;margin-bottom:8px}
+.kartu h3{font-size:15px;margin:14px 0 5px}
+.kartu p,.kartu li{font-size:14px;line-height:1.6}
+.kartu ul{padding-left:18px}
+table{width:100%;border-collapse:collapse;margin-top:9px;font-size:13px}
+th,td{border:1px solid #ddd;padding:7px;text-align:left}
+th{background:#1d4ed8;color:#fff}
+pre{background:#0f172a;color:#d1fae5;padding:11px;border-radius:9px;overflow-x:auto;margin-top:7px;font-size:12.5px}
+.q{display:block;width:100%;text-align:left;background:#f8fafc;border:1px solid #ddd;padding:10px;border-radius:9px;margin-top:7px}
+footer{text-align:center;padding:16px;font-size:12px;color:#64748b;line-height:1.5}
+.sembunyi{display:none}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Belajar Database</h1>
+<p>Sutan Akbar Wenas - XI RPL 2<br>SMK Muhammadiyah 2 Pekanbaru</p>
+</header>
+
+<div class="menu">
+<button onclick="buka('home',this)" class="on">Home</button>
+<button onclick="buka('dasar',this)">Pengenalan</button>
+<button onclick="buka('istilah',this)">Istilah</button>
+<button onclick="buka('relasi',this)">Relasi</button>
+<button onclick="buka('sql',this)">SQL</button>
+<button onclick="buka('quiz',this)">Quiz</button>
+</div>
+
+<div class="isi">
+
+<div id="home" class="kartu">
+<h2>Tentang Website Ini</h2>
+<p>Website ini dibuat untuk tugas akhir semester mata pelajaran Basis Data. Isinya rangkuman materi yang sudah dipelajari di kelas, mulai dari pengertian database sampai perintah SQL.</p>
+<p style="margin-top:8px;">Materi di website ini dibagi menjadi 5 bagian:</p>
+<ul>
+<li>Pengenalan database dan DBMS</li>
+<li>Istilah-istilah penting dalam database</li>
+<li>Relasi antar tabel</li>
+<li>Perintah dasar SQL</li>
+<li>Quiz untuk menguji pemahaman</li>
+</ul>
+<p style="margin-top:8px;">Silakan buka menu di atas secara berurutan untuk mempelajari materinya.</p>
+</div>
+
+<div id="dasar" class="kartu sembunyi">
+<h2>Pengenalan Database</h2>
+<p>Database adalah tempat menyimpan data agar tersusun rapi dan mudah dicari kembali. Tanpa database, data akan berantakan dan sulit ditemukan.</p>
+<p style="margin-top:8px;">Contohnya data siswa di sekolah. Jumlahnya bisa ratusan. Jika masih ditulis di kertas, mencari satu data saja akan lama. Tapi jika sudah masuk database, kita tinggal ketik NIS-nya, datanya langsung muncul.</p>
+<h3>Apa Itu DBMS?</h3>
+<p>DBMS (Database Management System) adalah aplikasi yang digunakan untuk mengelola database. Contoh DBMS yang sering digunakan adalah MySQL, PostgreSQL, Oracle, dan SQLite.</p>
+<p style="margin-top:6px;">Di kelas, kita lebih sering memakai MySQL karena gratis, mudah digunakan, dan banyak tutorialnya.</p>
+<h3>Contoh Database Dalam Kehidupan Sehari-hari</h3>
+<ul>
+<li>Data siswa di dapodik sekolah</li>
+<li>Kontak yang tersimpan di HP</li>
+<li>Data barang di toko online seperti Shopee</li>
+<li>Data akun Instagram, mulai dari postingan sampai follower</li>
+</ul>
+<h3>Fungsi Database</h3>
+<ul>
+<li>Menyimpan data agar tidak hilang dan tidak berantakan</li>
+<li>Mempermudah pencarian data</li>
+<li>Menghindari data ganda atau data yang sama tersimpan dua kali</li>
+<li>Data bisa dipakai bersama-sama, misalnya wali kelas dan guru BK melihat data yang sama</li>
+<li>Data lebih aman karena bisa diberi password</li>
+</ul>
+</div>
+
+<div id="istilah" class="kartu sembunyi">
+<h2>Istilah-Istilah Dalam Database</h2>
+<p>Ada beberapa istilah yang sering muncul dalam database. Kalau sudah paham istilahnya, materi selanjutnya akan lebih mudah.</p>
+<table>
+<tr><th>Istilah</th><th>Penjelasan</th></tr>
+<tr><td><b>Tabel</b></td><td>Tempat menyimpan data. Contoh: tabel siswa, tabel guru</td></tr>
+<tr><td><b>Field / Kolom</b></td><td>Jenis data yang disimpan. Contoh: NIS, nama, kelas</td></tr>
+<tr><td><b>Record / Baris</b></td><td>Satu data lengkap. Contoh: satu baris berisi data Fatih</td></tr>
+<tr><td><b>Primary Key</b></td><td>Kode utama yang tidak boleh sama. Contoh: NIS</td></tr>
+<tr><td><b>Foreign Key</b></td><td>Kode dari tabel lain, digunakan untuk menghubungkan dua tabel</td></tr>
+<tr><td><b>Entity</b></td><td>Objek yang datanya disimpan. Contoh: entity siswa, entity guru</td></tr>
+<tr><td><b>Atribut</b></td><td>Sama seperti field, yaitu ciri-ciri dari entity</td></tr>
+</table>
+<h3>Contoh Tabel Siswa XI RPL 2</h3>
+<table>
+<tr><th>NIS</th><th>Nama</th><th>Kelas</th></tr>
+<tr><td>22101</td><td>Sutan Akbar Wenas</td><td>XI RPL 2</td></tr>
+<tr><td>22102</td><td>Fatih</td><td>XI RPL 2</td></tr>
+<tr><td>22103</td><td>Rizi</td><td>XI RPL 2</td></tr>
+<tr><td>22104</td><td>Rafa</td><td>XI RPL 2</td></tr>
+</table>
+<p style="margin-top:8px;">Pada tabel di atas, yang menjadi primary key adalah NIS. Alasannya karena nama orang bisa sama, tapi NIS tidak mungkin sama. NIS Fatih tidak akan sama dengan NIS Rizi.</p>
+</div>
+
+<div id="relasi" class="kartu sembunyi">
+<h2>Relasi Antar Tabel</h2>
+<p>Relasi adalah hubungan antar tabel. Dalam database, tabel jarang berdiri sendiri. Biasanya satu tabel berhubungan dengan tabel lain.</p>
+<h3>1. One to One (1 - 1)</h3>
+<p>Satu siswa hanya memiliki satu kartu pelajar. Satu kartu pelajar juga hanya dimiliki oleh satu siswa. Ini contoh relasi one to one.</p>
+<h3>2. One to Many (1 - N)</h3>
+<p>Ini relasi yang paling sering ditemui. Satu wali kelas bisa memegang banyak siswa. Tapi satu siswa hanya memiliki satu wali kelas.</p>
+<p style="margin-top:6px;">Contohnya Pak Budi adalah wali kelas XI RPL 2. Siswanya ada Sutan, Fatih, Rizi, Rafa, dan yang lainnya.</p>
+<table>
+<tr><th>ID Kelas</th><th>Wali Kelas</th></tr>
+<tr><td>RPL2</td><td>Pak Budi</td></tr>
+</table>
+<table>
+<tr><th>NIS</th><th>Nama</th><th>ID Kelas</th></tr>
+<tr><td>22101</td><td>Sutan</td><td>RPL2</td></tr>
+<tr><td>22102</td><td>Fatih</td><td>RPL2</td></tr>
+<tr><td>22103</td><td>Rizi</td><td>RPL2</td></tr>
+</table>
+<p style="margin-top:6px;">ID Kelas yang ada di tabel siswa disebut foreign key karena diambil dari tabel kelas.</p>
+<h3>3. Many to Many (N - M)</h3>
+<p>Satu siswa bisa mengikuti banyak ekstrakurikuler. Satu ekstrakurikuler juga bisa diikuti oleh banyak siswa.</p>
+<p style="margin-top:6px;">Contohnya Fatih mengikuti futsal dan paskibra. Rizi mengikuti futsal. Rafa mengikuti paskibra. Relasi seperti ini biasanya membutuhkan tabel tambahan untuk menghubungkannya.</p>
+<h3>Normalisasi</h3>
+<p>Normalisasi adalah cara mengatur tabel agar tidak berantakan dan tidak ada data yang ganda. Intinya, jangan menyimpan data yang sama di banyak tempat.</p>
+<p style="margin-top:6px;">Contohnya nama wali kelas tidak perlu ditulis di setiap baris siswa. Cukup simpan ID kelasnya saja, nanti nama wali kelasnya bisa dipanggil dari tabel kelas.</p>
+</div>
+
+<div id="sql" class="kartu sembunyi">
+<h2>Perintah Dasar SQL</h2>
+<p>SQL adalah bahasa yang digunakan untuk mengelola database. Perintah SQL dibagi menjadi dua, yaitu DDL dan DML.</p>
+<h3>DDL - Untuk Membuat Struktur Tabel</h3>
+<pre>CREATE TABLE siswa (
+  nis INT PRIMARY KEY,
+  nama VARCHAR(50),
+  kelas VARCHAR(20)
+);
+
+-- Menambah kolom baru
+ALTER TABLE siswa ADD no_hp VARCHAR(15);
+
+-- Menghapus tabel
+DROP TABLE siswa;</pre>
+<p>CREATE digunakan untuk membuat, ALTER untuk mengubah struktur, dan DROP untuk menghapus.</p>
+<h3>DML - Untuk Mengolah Isi Data</h3>
+<p>Bagian ini yang paling sering digunakan:</p>
+<pre>-- Menambah data
+INSERT INTO siswa VALUES (22102, 'Fatih', 'XI RPL 2');
+
+-- Menampilkan data
+SELECT * FROM siswa;
+
+-- Menampilkan data kelas RPL 2 saja
+SELECT * FROM siswa WHERE kelas = 'XI RPL 2';
+
+-- Mengurutkan nama dari A sampai Z
+SELECT * FROM siswa ORDER BY nama ASC;
+
+-- Mengubah data, contoh Rizi pindah kelas
+UPDATE siswa SET kelas = 'XI RPL 1' WHERE nama = 'Rizi';
+
+-- Menghapus data, contoh Rafa keluar
+DELETE FROM siswa WHERE nama = 'Rafa';</pre>
+<p>Yang perlu diperhatikan pada UPDATE dan DELETE adalah WHERE. Jika lupa menulis WHERE, semua data bisa ikut berubah atau terhapus. Jadi pastikan dulu WHERE-nya sudah benar sebelum dijalankan.</p>
+<h3>JOIN - Menggabungkan Dua Tabel</h3>
+<p>JOIN digunakan ketika kita ingin menampilkan data dari dua tabel sekaligus. Misalnya ingin menampilkan nama siswa beserta nama wali kelasnya.</p>
+<pre>SELECT siswa.nama, kelas.wali_kelas
+FROM siswa
+JOIN kelas ON siswa.id_kelas = kelas.id_kelas;</pre>
+<p>Hasilnya akan seperti ini: Sutan - Pak Budi, Fatih - Pak Budi, Rizi - Pak Budi.</p>
+<h3>Fungsi Yang Sering Digunakan</h3>
+<ul>
+<li><b>COUNT</b> untuk menghitung jumlah data. Contoh: menghitung jumlah siswa di RPL 2</li>
+<li><b>SUM dan AVG</b> untuk total dan rata-rata. Contoh: rata-rata nilai siswa</li>
+<li><b>LIKE</b> untuk mencari data yang mirip. Contoh: mencari nama yang diawali huruf F seperti Fatih</li>
+</ul>
+<pre>SELECT COUNT(*) FROM siswa WHERE kelas = 'XI RPL 2';
+SELECT * FROM siswa WHERE nama LIKE 'F%';</pre>
+</div>
+
+<div id="quiz" class="kartu sembunyi">
+<h2>Quiz</h2>
+<p>Jawablah pertanyaan berikut untuk menguji pemahaman setelah membaca materi.</p>
+<p style="margin-top:10px;"><b>1. NIS pada tabel siswa biasanya dijadikan apa?</b></p>
+<button class="q" onclick="cek(this,true)">A. Primary key, karena tidak boleh sama</button>
+<button class="q" onclick="cek(this,false)">B. Foreign key</button>
+<button class="q" onclick="cek(this,false)">C. Nama tabel</button>
+<p id="hasil1" style="margin-top:8px;font-weight:bold;"></p>
+<p style="margin-top:14px;"><b>2. Perintah untuk menampilkan data adalah?</b></p>
+<button class="q" onclick="cek2(this,true)">A. SELECT</button>
+<button class="q" onclick="cek2(this,false)">B. DELETE</button>
+<button class="q" onclick="cek2(this,false)">C. CREATE</button>
+<p id="hasil2" style="margin-top:8px;font-weight:bold;"></p>
+<p style="margin-top:14px;"><b>3. Perintah untuk menambah data adalah?</b></p>
+<button class="q" onclick="cek3(this,true)">A. INSERT</button>
+<button class="q" onclick="cek3(this,false)">B. UPDATE</button>
+<button class="q" onclick="cek3(this,false)">C. SELECT</button>
+<p id="hasil3" style="margin-top:8px;font-weight:bold;"></p>
+</div>
+
+</div>
+
+<footer>
+Sutan Akbar Wenas - XI RPL 2<br>
+SMK Muhammadiyah 2 Pekanbaru | Tugas Akhir Basis Data
+</footer>
+
+<script>
+function buka(id,btn){
+document.querySelectorAll('.kartu').forEach(c=>c.classList.add('sembunyi'));
+document.getElementById(id).classList.remove('sembunyi');
+document.querySelectorAll('.menu button').forEach(b=>b.classList.remove('on'));
+btn.classList.add('on');
+window.scrollTo({top:0,behavior:'smooth'});
+}
+function cek(b,benar){
+let h=document.getElementById('hasil1');
+h.innerHTML=benar?'✅ Benar':'❌ Salah, coba lagi';h.style.color=benar?'green':'red'
+}
+function cek2(b,benar){
+let h=document.getElementById('hasil2');
+h.innerHTML=benar?'✅ Benar':'❌ Salah, coba lagi';h.style.color=benar?'green':'red'
+}
+function cek3(b,benar){
+let h=document.getElementById('hasil3');
+h.innerHTML=benar?'✅ Benar':'❌ Salah, coba lagi';h.style.color=benar?'green':'red'
+}
+</script>
+</body>
+</html>
